@@ -3,6 +3,13 @@ const MAX_FILES = 5;
 const MAX_DIMENSION = 1600;
 const JPEG_QUALITY = 0.82;
 
+// Name of the hidden spam-trap input rendered by <Honeypot /> in each form.
+export const HONEYPOT_NAME = "website";
+
+export function readHoneypot(formEvent) {
+  return formEvent.currentTarget.elements.namedItem(HONEYPOT_NAME)?.value || "";
+}
+
 // Phone photos routinely come in at 3-8MB — downscaling + re-encoding
 // client-side keeps a handful of attachments comfortably under Vercel's
 // serverless request-body limit without the user noticing any quality loss
@@ -38,10 +45,12 @@ function compressImage(file) {
 // Sends a request to our own /api/send-request endpoint, which relays it by
 // email via Resend. `fields` becomes the email body (falsy values are
 // skipped); `files` (capped at MAX_FILES) are compressed and attached.
-export async function submitContactRequest({ subject, fields, files = [] }) {
+// `honeypot` is the value of the form's hidden spam-trap field.
+export async function submitContactRequest({ subject, fields, files = [], honeypot = "" }) {
   const attachments = await Promise.all(
     files.slice(0, MAX_FILES).map(async (file) => ({
-      filename: file.name,
+      // Every attachment is re-encoded as JPEG, so the extension must match.
+      filename: `${file.name.replace(/\.[^.]+$/, "") || "foto"}.jpg`,
       content: await compressImage(file),
     })),
   );
@@ -49,7 +58,7 @@ export async function submitContactRequest({ subject, fields, files = [] }) {
   const response = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ subject, fields, attachments }),
+    body: JSON.stringify({ subject, fields, attachments, website: honeypot }),
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.success) {

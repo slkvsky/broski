@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import GooFilter from "./components/GooFilter.jsx";
+import RouteMeta from "./components/RouteMeta.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import GewerbekundenPage from "./pages/GewerbekundenPage.jsx";
 import KontaktPage from "./pages/KontaktPage.jsx";
@@ -30,6 +31,7 @@ export default function App() {
     <div className="min-h-dvh bg-bg">
       <GooFilter />
       <ScrollToTopOnNavigate />
+      <RouteMeta />
       <Header />
       <main>
         <Routes>

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import FaqAccordion from "../components/FaqAccordion.jsx";
 import { useInView } from "../hooks/useInView.js";
@@ -8,12 +7,6 @@ import { CONTACT_EMAIL, WHATSAPP_HREF } from "../data/services.js";
 export default function FaqPage() {
   const [listRef, listInView] = useInView();
 
-  useEffect(() => {
-    document.title = "Broski Detailing — Häufige Fragen";
-    return () => {
-      document.title = "Broski Detailing — Wuppertal";
-    };
-  }, []);
 
   const schema = {
     "@context": "https://schema.org",

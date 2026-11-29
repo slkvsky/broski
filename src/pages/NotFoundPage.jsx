@@ -1,15 +1,7 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
 
 export default function NotFoundPage() {
-  useEffect(() => {
-    document.title = "Broski Detailing — Seite nicht gefunden";
-    return () => {
-      document.title = "Broski Detailing — Wuppertal";
-    };
-  }, []);
-
   return (
     <div className="pt-16 md:pt-[73px]">
       <section className="bg-bg px-6 py-24 text-center md:px-10">

@@ -3,7 +3,8 @@ import { ArrowLeft, CarFront, CarTaxiFront, Check, ChevronDown, Gem, ImagePlus, 
 import { IconCar, IconCarSuv, IconTruckDelivery } from "@tabler/icons-react";
 import { useInView } from "../hooks/useInView.js";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion.js";
-import { submitContactRequest } from "../lib/sendRequest.js";
+import { readHoneypot, submitContactRequest } from "../lib/sendRequest.js";
+import { Honeypot, PrivacyNotice } from "./FormExtras.jsx";
 import Button from "./Button.jsx";
 import AutocompleteInput from "./AutocompleteInput.jsx";
 import AnimatedNumber from "./AnimatedNumber.jsx";
@@ -725,6 +726,7 @@ export default function Kalkulator() {
     setSubmitError(false);
     try {
       await submitContactRequest({
+        honeypot: readHoneypot(event),
         subject,
         fields: {
           name: contact.name,
@@ -783,6 +785,7 @@ export default function Kalkulator() {
     setCustomSubmitError(false);
     try {
       await submitContactRequest({
+        honeypot: readHoneypot(event),
         subject: "Individuelle Aufbereitungsanfrage",
         fields: {
           name: customContact.name,
@@ -847,7 +850,8 @@ export default function Kalkulator() {
                 />
               </div>
             ) : (
-              <form onSubmit={handleCustomSubmit} key="custom-form" className="animate-step-fade">
+              <form onSubmit={handleCustomSubmit} key="custom-form" className="animate-step-fade relative">
+                <Honeypot />
                 <ContactFields
                   idPrefix="custom"
                   contact={customContact}
@@ -855,11 +859,12 @@ export default function Kalkulator() {
                   files={customFiles}
                   setFiles={setCustomFiles}
                 />
+                <PrivacyNotice className="mt-6" />
                 <Button
                   type="submit"
                   variant="primary"
                   disabled={customSubmitting}
-                  className={`mt-6 self-start ${customSubmitting ? "pointer-events-none opacity-60" : ""}`}
+                  className={`mt-4 self-start ${customSubmitting ? "pointer-events-none opacity-60" : ""}`}
                 >
                   {customSubmitting ? "Wird gesendet…" : "Anfrage senden"}
                 </Button>
@@ -981,7 +986,8 @@ export default function Kalkulator() {
                       ].filter(Boolean)}
                       totalLabel={priceUnknown ? "Preis auf Anfrage" : `Richtpreis ab ${totalPrice} €`}
                     />
-                    <form id="contact-form" onSubmit={handleSubmit}>
+                    <form id="contact-form" onSubmit={handleSubmit} className="relative">
+                      <Honeypot />
                       <ContactFields
                         idPrefix="contact"
                         contact={contact}
@@ -989,6 +995,7 @@ export default function Kalkulator() {
                         files={files}
                         setFiles={setFiles}
                       />
+                      <PrivacyNotice className="mt-6" />
                     </form>
                   </div>
                 )}

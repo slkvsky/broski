@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 
-# Env files (Web3Forms access key etc.)
+# Env files (RESEND_API_KEY etc.)
 .env
 .env.*
 !.env.example
