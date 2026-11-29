@@ -1,15 +1,7 @@
-import { useEffect } from "react";
 import { LegalSection } from "../components/LegalText.jsx";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "../data/services.js";
 
 export default function ImpressumPage() {
-  useEffect(() => {
-    document.title = "Broski Detailing — Impressum";
-    return () => {
-      document.title = "Broski Detailing — Wuppertal";
-    };
-  }, []);
-
   return (
     <div className="pt-16 md:pt-[73px]">
       <section className="bg-bg px-6 py-24 md:px-10">
@@ -18,7 +10,7 @@ export default function ImpressumPage() {
           <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Impressum</h1>
 
           <div className="mt-12 flex flex-col gap-8">
-            <LegalSection title="Angaben gemäß § 5 TMG">
+            <LegalSection title="Angaben gemäß § 5 DDG">
               <p>
                 Mykolai Bohaichyk
                 <br />
@@ -54,7 +46,7 @@ export default function ImpressumPage() {
               </p>
             </LegalSection>
 
-            <LegalSection title="Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV">
+            <LegalSection title="Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV">
               <p>
                 Mykolai Bohaichyk
                 <br />
@@ -64,19 +56,7 @@ export default function ImpressumPage() {
               </p>
             </LegalSection>
 
-            <LegalSection title="EU-Streitschlichtung">
-              <p>
-                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
-                <a
-                  href="https://ec.europa.eu/consumers/odr/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
-                >
-                  https://ec.europa.eu/consumers/odr/
-                </a>
-                . Unsere E-Mail-Adresse finden Sie oben im Impressum.
-              </p>
+            <LegalSection title="Verbraucherstreitbeilegung">
               <p>
                 Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
                 Verbraucherschlichtungsstelle teilzunehmen.
@@ -85,8 +65,8 @@ export default function ImpressumPage() {
 
             <LegalSection title="Haftung für Inhalte">
               <p>
-                Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den
-                allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch
+                Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+                allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch
                 nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach
                 Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
               </p>

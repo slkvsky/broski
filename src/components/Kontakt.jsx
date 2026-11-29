@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { useInView } from "../hooks/useInView.js";
-import { submitContactRequest } from "../lib/sendRequest.js";
+import { readHoneypot, submitContactRequest } from "../lib/sendRequest.js";
+import { Honeypot, PrivacyNotice } from "./FormExtras.jsx";
 import Button from "./Button.jsx";
 import { WhatsappIcon, InstagramIcon, TiktokIcon, FacebookIcon, YoutubeIcon } from "./icons/SocialIcons.jsx";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_HREF } from "../data/services.js";
@@ -105,6 +106,7 @@ export default function Kontakt() {
     setSubmitError(false);
     try {
       await submitContactRequest({
+        honeypot: readHoneypot(event),
         subject: `Kontaktanfrage – ${form.name || "Website"}`,
         fields: { name: form.name, contact: form.contact, message: form.message },
       });
@@ -187,7 +189,8 @@ export default function Kontakt() {
                 </button>
               </div>
             ) : (
-              <form key="form" onSubmit={handleSubmit} className="animate-step-fade flex flex-col gap-5">
+              <form key="form" onSubmit={handleSubmit} className="animate-step-fade relative flex flex-col gap-5">
+                <Honeypot />
                 <h2 className="font-display text-xl font-semibold text-ink">Schreib uns direkt</h2>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -234,6 +237,7 @@ export default function Kontakt() {
                   />
                 </div>
 
+                <PrivacyNotice />
                 <Button
                   type="submit"
                   variant="primary"

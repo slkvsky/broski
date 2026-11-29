@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Check, Mail, MessageCircle, Phone } from "lucide-react";
 import { useInView } from "../hooks/useInView.js";
-import { submitContactRequest } from "../lib/sendRequest.js";
+import { readHoneypot, submitContactRequest } from "../lib/sendRequest.js";
+import { Honeypot, PrivacyNotice } from "./FormExtras.jsx";
 import Button from "./Button.jsx";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_HREF } from "../data/services.js";
 
@@ -91,6 +92,7 @@ export default function Gewerbekunden() {
     setSubmitError(false);
     try {
       await submitContactRequest({
+        honeypot: readHoneypot(event),
         subject: `B2B-Anfrage – ${form.company || "Gewerbekunde"}`,
         fields: {
           company: form.company,
@@ -220,8 +222,9 @@ export default function Gewerbekunden() {
 
                 <form
                   onSubmit={handleSubmit}
-                  className="flex flex-col gap-5 border-t border-line pt-8 lg:border-t-0 lg:border-l lg:border-line lg:pl-10 lg:pt-0"
+                  className="relative flex flex-col gap-5 border-t border-line pt-8 lg:border-t-0 lg:border-l lg:border-line lg:pl-10 lg:pt-0"
                 >
+                  <Honeypot />
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <label htmlFor="b2b-company" className="mb-1.5 block text-sm text-ink-soft">
@@ -319,6 +322,7 @@ export default function Gewerbekunden() {
                     />
                   </div>
 
+                  <PrivacyNotice />
                   <Button
                     type="submit"
                     variant="primary"

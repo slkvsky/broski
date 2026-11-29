@@ -6,6 +6,10 @@ const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Broski Website <onboarding@
 
 const MAX_ATTACHMENTS = 5;
 const MAX_TOTAL_BYTES = 4 * 1024 * 1024; // stay under Vercel's request-body limit
+const MAX_SUBJECT_LENGTH = 200;
+const MAX_FIELD_LENGTH = 5000;
+const MAX_FILENAME_LENGTH = 120;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const FIELD_LABELS = {
   name: "Name",
@@ -58,14 +62,51 @@ export default async function handler(req, res) {
     return;
   }
 
-  const { subject, fields, attachments = [] } = req.body || {};
-  if (!subject || typeof fields !== "object") {
+  const { subject, fields, attachments = [], website } = req.body || {};
+
+  // Honeypot: the hidden "website" field is only ever filled in by bots.
+  // Pretend success so they don't retry, but send nothing.
+  if (website) {
+    res.status(200).json({ success: true });
+    return;
+  }
+
+  if (typeof subject !== "string" || !subject.trim() || !fields || typeof fields !== "object" || Array.isArray(fields)) {
     res.status(400).json({ success: false, message: "Missing subject or fields" });
     return;
   }
 
-  const safeAttachments = attachments.slice(0, MAX_ATTACHMENTS);
-  const totalBytes = safeAttachments.reduce((sum, a) => sum + (a.content?.length || 0) * 0.75, 0);
+  // Only accept the fields our own forms send, as bounded strings — keeps the
+  // endpoint from being used to relay arbitrary content.
+  const safeFields = {};
+  for (const key of Object.keys(FIELD_LABELS)) {
+    const value = fields[key];
+    if (value == null || value === "") continue;
+    if (typeof value !== "string" || value.length > MAX_FIELD_LENGTH) {
+      res.status(400).json({ success: false, message: `Invalid field: ${key}` });
+      return;
+    }
+    safeFields[key] = value.trim();
+  }
+  if (!Object.values(safeFields).some(Boolean)) {
+    res.status(400).json({ success: false, message: "Empty request" });
+    return;
+  }
+
+  if (!Array.isArray(attachments)) {
+    res.status(400).json({ success: false, message: "Invalid attachments" });
+    return;
+  }
+  const safeAttachments = attachments
+    .slice(0, MAX_ATTACHMENTS)
+    .filter((a) => a && typeof a.content === "string" && a.content)
+    .map((a, i) => ({
+      filename: String(a.filename || `foto-${i + 1}.jpg`)
+        .replace(/[^\w.\- ]/g, "_")
+        .slice(0, MAX_FILENAME_LENGTH),
+      content: a.content,
+    }));
+  const totalBytes = safeAttachments.reduce((sum, a) => sum + a.content.length * 0.75, 0);
   if (totalBytes > MAX_TOTAL_BYTES) {
     res.status(400).json({ success: false, message: "Attachments too large" });
     return;
@@ -81,10 +122,10 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [TO_EMAIL],
-        reply_to: fields.email || undefined,
-        subject,
-        html: buildHtml(fields),
-        attachments: safeAttachments.map((a) => ({ filename: a.filename, content: a.content })),
+        reply_to: EMAIL_RE.test(safeFields.email || "") ? safeFields.email : undefined,
+        subject: subject.trim().slice(0, MAX_SUBJECT_LENGTH).replace(/[\r\n]+/g, " "),
+        html: buildHtml(safeFields),
+        attachments: safeAttachments,
       }),
     });
     const data = await resendRes.json().catch(() => ({}));

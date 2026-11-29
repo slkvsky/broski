@@ -61,7 +61,21 @@ export default function ScrollVideoScrub({
     if (!video) return;
 
     setReady(false);
-    video.preload = "auto";
+    // Only the header is fetched up front (enough for duration/readiness);
+    // the full ~6 MB clip starts buffering once the section is about a
+    // screen away, so visitors who never scroll that far don't pay for it.
+    video.preload = "metadata";
+    const section = sectionRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.preload = "auto";
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    if (section) observer.observe(section);
+    else video.preload = "auto";
 
     const handleLoadedMetadata = () => setReady(true);
     video.addEventListener("loadedmetadata", handleLoadedMetadata);
@@ -73,6 +87,7 @@ export default function ScrollVideoScrub({
     }
 
     return () => {
+      observer.disconnect();
       video.removeEventListener("loadedmetadata", handleLoadedMetadata);
     };
   }, [videoSrc]);
@@ -232,7 +247,7 @@ export default function ScrollVideoScrub({
               src={videoSrc}
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               className="h-full w-full object-cover"
             />
 

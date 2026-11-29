@@ -1,15 +1,7 @@
-import { useEffect } from "react";
 import { LegalSection } from "../components/LegalText.jsx";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "../data/services.js";
 
 export default function DatenschutzPage() {
-  useEffect(() => {
-    document.title = "Broski Detailing — Datenschutz";
-    return () => {
-      document.title = "Broski Detailing — Wuppertal";
-    };
-  }, []);
-
   return (
     <div className="pt-16 md:pt-[73px]">
       <section className="bg-bg px-6 py-24 md:px-10">
@@ -95,15 +87,40 @@ export default function DatenschutzPage() {
               </p>
             </LegalSection>
 
-            <LegalSection title="5. Kontaktaufnahme">
+            <LegalSection title="5. Kontaktaufnahme &amp; Anfrageformulare">
               <p>
-                Das Kontaktformular auf dieser Website öffnet Ihr eigenes E-Mail-Programm mit einer
-                vorausgefüllten Nachricht — Ihre Angaben werden dabei nicht an einen Server übertragen oder von
-                uns gespeichert, bevor Sie die E-Mail selbst absenden. Sobald Sie uns per E-Mail, Telefon oder
-                WhatsApp kontaktieren, verarbeiten wir die von Ihnen mitgeteilten Daten (u. a. Name,
-                Kontaktdaten, Nachrichteninhalt) zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b bzw. f
-                DSGVO). Diese Daten löschen wir, sobald die Speicherung nicht mehr erforderlich ist, oder
-                schränken die Verarbeitung ein, falls gesetzliche Aufbewahrungspflichten bestehen.
+                Wenn Sie uns über eines der Formulare auf dieser Website (Kalkulator, individuelle Anfrage,
+                Kontaktformular, B2B-Anfrage) eine Anfrage senden, verarbeiten wir die von Ihnen eingegebenen Daten
+                (z. B. Name, Telefonnummer, E-Mail-Adresse, Adresse, Fahrzeugdaten, Nachrichteninhalt sowie
+                ggf. hochgeladene Fotos), um Ihre Anfrage zu bearbeiten und Ihnen ein Angebot zu erstellen. Die
+                Verarbeitung erfolgt zur Durchführung vorvertraglicher Maßnahmen bzw. zur Vertragserfüllung (Art. 6
+                Abs. 1 lit. b DSGVO) sowie auf Grundlage unseres berechtigten Interesses an der effektiven
+                Bearbeitung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO).
+              </p>
+              <p>
+                Die Formulardaten werden über eine serverseitige Funktion unseres Hosters Vercel (siehe Ziffer 4)
+                an den E-Mail-Versanddienst Resend (Resend, Inc.,
+                USA) übermittelt, der sie als E-Mail an unser Postfach zustellt. Resend verarbeitet die
+                Daten in unserem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung
+                (Art. 28 DSGVO). Resend ist unter dem EU-US Data Privacy Framework zertifiziert, auf dessen
+                Grundlage (Angemessenheitsbeschluss, Art. 45 DSGVO) die Übermittlung in die USA erfolgt; ergänzend
+                gelten die EU-Standardvertragsklauseln. Die Daten werden auf dieser Website selbst nicht gespeichert.
+                Weitere Informationen: 
+                <a
+                  href="https://resend.com/legal/privacy-policy"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                >
+                  resend.com/legal/privacy-policy
+                </a>
+                .
+              </p>
+              <p>
+                Auch wenn Sie uns direkt per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeiten wir die von
+                Ihnen mitgeteilten Daten zur Bearbeitung Ihrer Anfrage auf denselben Rechtsgrundlagen. Wir löschen
+                diese Daten, sobald die Speicherung nicht mehr erforderlich ist, oder schränken die Verarbeitung
+                ein, falls gesetzliche Aufbewahrungspflichten bestehen.
               </p>
               <p className="text-xs text-ink-soft/70">
                 Für WhatsApp-Kontakte gilt zusätzlich die Datenschutzerklärung von WhatsApp/Meta, da Nachrichten
@@ -111,21 +128,10 @@ export default function DatenschutzPage() {
               </p>
             </LegalSection>
 
-            <LegalSection title="6. Google Fonts">
+            <LegalSection title="6. Schriftarten">
               <p>
-                Diese Website nutzt zur einheitlichen Darstellung von Schriftarten sogenannte Google Fonts, die
-                von einem Server von Google beim Aufruf der Seite geladen werden. Dabei wird eine Verbindung zu
-                Servern von Google in den USA hergestellt und Ihre IP-Adresse an Google übermittelt. Weitere
-                Informationen finden Sie in der Datenschutzerklärung von Google:{" "}
-                <a
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
-                >
-                  policies.google.com/privacy
-                </a>
-                .
+                Die auf dieser Website verwendeten Schriftarten sind lokal auf unserem Server eingebunden. Beim
+                Aufruf der Seite wird keine Verbindung zu Servern Dritter (z. B. Google Fonts) hergestellt.
               </p>
             </LegalSection>
 
